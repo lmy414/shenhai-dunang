@@ -290,14 +290,16 @@ button { font-family: inherit; }
   position: absolute; left: 50%; bottom: calc(110 * var(--u)); height: calc(840 * var(--u)); max-width: calc(1100 * var(--u)); object-fit: contain;
   transform: translateX(-50%); filter: drop-shadow(0 0 calc(18 * var(--u)) rgba(var(--rc), .75));
 }
-#reveal.play .char { animation: charIn 1.15s cubic-bezier(.2, .8, .2, 1) both; }
+#reveal.play .char { animation: charIn 1.15s cubic-bezier(.2, .8, .2, 1) both; will-change: transform, filter; }
 #reveal.r5.play .char { animation: charIn5 2s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes charIn {
   0% { transform: translateX(-50%) scale(1.25); filter: brightness(0) invert(1) blur(6px) drop-shadow(0 0 0 transparent); opacity: 0; }
   25% { opacity: 1; }
   55% { transform: translateX(-50%) scale(.98); filter: brightness(0) invert(1) blur(0) drop-shadow(0 0 calc(30 * var(--u)) rgba(var(--rc), 1)); }
-  100% { transform: translateX(-50%) scale(1); }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; filter: brightness(1) invert(0) blur(0) drop-shadow(0 0 calc(18 * var(--u)) rgba(var(--rc), .75)); }
 }
+/* 动画收尾交还基础样式：即使 WebKit 在滤镜插值末尾停在上一帧，也不会留下白色剪影 */
+#reveal.play .char.settled { animation: none; will-change: auto; }
 @keyframes charIn5 {
   0% { transform: translateX(-50%) translateY(calc(60 * var(--u))) scale(.7); filter: brightness(0) invert(1) blur(8px); opacity: 0; }
   20% { opacity: 1; }

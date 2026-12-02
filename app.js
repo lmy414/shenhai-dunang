@@ -744,7 +744,7 @@ function showReveal() {
   const d1 = c.r === 5 ? 1.3 : c.r === 4 ? .6 : .45;
   rv.style.setProperty('--d1', d1 + 's');
   const ch = rv.querySelector('.char');
-  ch.classList.remove('idle');
+  ch.classList.remove('idle', 'settled');
   ch.src = itemSrc(c);
   // 名字逐字落下
   const nm = rv.querySelector('.nm'); nm.innerHTML = '';
@@ -787,6 +787,8 @@ function showReveal() {
   } else {
     setTimeout(() => { if (results[idx] !== c || phase !== 'reveal') return; SFX.blue(); FX.burst(RC[3], 30, .7); }, 380);
   }
+  // 三星、四星动画结束后移除动画，交还基础样式，避免 WebKit 停在白色剪影
+  if (c.r < 5) setTimeout(() => { if (phase === 'reveal' && results[idx] === c) ch.classList.add('settled'); }, 1200);
   canTap = performance.now() + (c.r === 5 ? 1500 : 550);
 }
 
